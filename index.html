@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jungle Snake</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI Overlays -->
+        <div id="ui-layer">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <div class="panel">
+                    <h1 class="title-text">JUNGLE SNAKE</h1>
+                    <p class="subtitle">Survive the Wild</p>
+                    
+                    <div class="difficulty-section">
+                        <h3>SELECT DIFFICULTY</h3>
+                        <div class="difficulty-select">
+                            <button class="diff-btn" data-diff="easy">CHILL</button>
+                            <button class="diff-btn active" data-diff="medium">NORMAL</button>
+                            <button class="diff-btn" data-diff="hard">WILD</button>
+                        </div>
+                    </div>
+                    
+                    <div class="controls-info">
+                        <p>⌨️ WASD / Arrows &nbsp; | &nbsp; 🖱️ Mouse Director &nbsp; | &nbsp; 👆 Swipe</p>
+                    </div>
+                    
+                    <button id="start-btn" class="primary-btn pulse">PLAY NOW</button>
+                </div>
+            </div>
+            
+            <!-- In-Game HUD -->
+            <div id="hud" class="hidden">
+                <div class="top-hud-bar">
+                    <div id="lives-display">❤️❤️❤️</div>
+                    
+                    <div class="status-center">
+                        <span id="powerup-status"></span>
+                        <span id="combo-status"></span>
+                    </div>
+
+                    <div class="score-container">
+                        <div class="score-board">
+                           <span>SCORE: <span id="score" class="value">00000</span></span>
+                           <span class="high-score-label">HIGH: <span id="high-score" class="value">00000</span></span>
+                        </div>
+                        <button id="pause-btn" class="icon-btn">⏸</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pause-screen" class="screen hidden backdrop-blur">
+                <div class="panel">
+                    <h2 class="title-text">PAUSED</h2>
+                    <div class="pause-actions">
+                        <button id="resume-btn" class="primary-btn">RESUME</button>
+                        <button id="quit-btn" class="secondary-btn">MAIN MENU</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="screen hidden backdrop-blur">
+                <div class="panel">
+                    <h2 class="title-text error-text">GAME OVER</h2>
+                    <div class="stats-box">
+                        <p>FINAL SCORE</p>
+                        <p id="final-score" class="score-value">0</p>
+                        <p id="new-high-score-msg" class="hidden gold-text">★ NEW RECORD ★</p>
+                    </div>
+                    <button id="restart-btn" class="primary-btn pulse">PLAY AGAIN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
