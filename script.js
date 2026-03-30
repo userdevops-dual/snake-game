@@ -12,29 +12,56 @@ bgCanvas.height = LOGICAL_SIZE;
 const bgCtx = bgCanvas.getContext('2d');
 
 function generateBoard() {
-    bgCtx.fillStyle = '#3a2512'; // dark dirt
+    bgCtx.fillStyle = '#0f1f0a';
     bgCtx.fillRect(0,0,LOGICAL_SIZE,LOGICAL_SIZE);
     
-    // Add organic noise/grass patches
-    for(let i=0; i<5000; i++) {
-        let gNum = Math.random();
-        if (gNum < 0.8) bgCtx.fillStyle = `rgba(${Math.floor(Math.random()*30+40)}, ${Math.floor(Math.random()*60+80)}, ${Math.floor(Math.random()*20+20)}, ${Math.random()*0.4+0.1})`;
-        else bgCtx.fillStyle = `rgba(50, 30, 20, ${Math.random()*0.3+0.1})`; // dark mud
-        
-        bgCtx.beginPath();
-        let gx = Math.random() * LOGICAL_SIZE;
-        let gy = Math.random() * LOGICAL_SIZE;
-        bgCtx.ellipse(gx, gy, Math.random()*8+4, Math.random()*4+2, Math.random()*Math.PI, 0, Math.PI*2);
-        bgCtx.fill();
+    let hexSize = 25;
+    let hexHeight = hexSize * Math.sqrt(3);
+    let hexWidth = hexSize * 2;
+    let xOffset = hexSize * 1.5;
+    let cols = Math.ceil(LOGICAL_SIZE / xOffset) + 1;
+    let rows = Math.ceil(LOGICAL_SIZE / hexHeight) + 1;
+    
+    bgCtx.lineWidth = 1;
+    bgCtx.strokeStyle = 'rgba(100, 255, 100, 0.08)';
+    
+    for(let col = 0; col < cols; col++) {
+        for(let row = 0; row < rows; row++) {
+            let cx = col * xOffset;
+            let cy = row * hexHeight;
+            if (col % 2 === 1) cy += hexHeight / 2;
+            
+            bgCtx.beginPath();
+            for (let i = 0; i < 6; i++) {
+                const angle = Math.PI / 3 * i;
+                const hx = cx + hexSize * Math.cos(angle);
+                const hy = cy + hexSize * Math.sin(angle);
+                if (i === 0) bgCtx.moveTo(hx, hy);
+                else bgCtx.lineTo(hx, hy);
+            }
+            bgCtx.closePath();
+            
+            // Randomly shade some hexes for an organic feel
+            let shade = Math.random();
+            if(shade > 0.8) bgCtx.fillStyle = '#11220c';
+            else if(shade > 0.4) bgCtx.fillStyle = '#162b10';
+            else bgCtx.fillStyle = '#193312';
+            
+            bgCtx.fill();
+            bgCtx.stroke();
+        }
     }
     
-    // Pebbles
-    for(let i=0; i<300; i++) {
-        bgCtx.fillStyle = `rgba(100, 100, 100, ${Math.random()*0.5+0.3})`;
+    // Add some faint glowing "fireflies" for atmosphere
+    for(let i=0; i<60; i++) {
+        bgCtx.fillStyle = `rgba(150, 255, 100, ${Math.random()*0.3+0.1})`;
         bgCtx.beginPath();
         bgCtx.arc(Math.random()*LOGICAL_SIZE, Math.random()*LOGICAL_SIZE, Math.random()*2+1, 0, Math.PI*2);
+        bgCtx.shadowBlur = 10;
+        bgCtx.shadowColor = '#96ff64';
         bgCtx.fill();
     }
+    bgCtx.shadowBlur = 0;
 }
 generateBoard();
 
